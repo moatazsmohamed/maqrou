@@ -645,6 +645,7 @@
 @media (max-width: 900px) {
   .reader-grid {
     grid-template-columns: 1fr;
+    padding-block-end: 88px;
   }
 }
 
