@@ -612,15 +612,26 @@
   color: var(--ink-3);
 }
 
-ins.d {
-  background: color-mix(in srgb, var(--good) 16%, transparent);
-  text-decoration: none;
-  border-radius: 3px;
+.diff-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-inline: 3px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--good) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--good) 26%, transparent);
+  font-size: 0.94em;
 }
 
-del.d {
-  background: color-mix(in srgb, var(--bad) 12%, transparent);
-  color: var(--ink-3);
+.diff-chip s {
+  color: var(--bad);
+  text-decoration-color: color-mix(in srgb, var(--bad) 55%, transparent);
+}
+
+.diff-chip b {
+  color: var(--good);
+  font-weight: 600;
 }
 
 /* ===== reader ===== */

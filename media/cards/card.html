@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1280px; height: 800px; }
+      body {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        background: #f6f1e6;
+        background-image: radial-gradient(circle at 1px 1px, rgba(23, 19, 16, 0.05) 1px, transparent 0);
+        background-size: 22px 22px;
+        color: #171310;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .frame {
+        position: absolute;
+        inset: 34px;
+        border: 1px solid #d9cbb0;
+        border-radius: 26px;
+      }
+      .inner { text-align: center; padding: 40px; max-width: 940px; }
+      .mark {
+        font-family: 'Aref Ruqaa', serif;
+        font-size: 132px;
+        line-height: 1.2;
+        color: #171310;
+      }
+      .mark span { color: #b4451f; }
+      .rule { width: 120px; height: 3px; background: #b4451f; margin: 26px auto; border-radius: 3px; }
+      .tag { font-size: 30px; color: #4b4238; font-weight: 500; }
+      .chips { display: flex; gap: 10px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
+      .chip {
+        font-size: 18px; padding: 9px 18px; border: 1px solid #cdbc9d; border-radius: 999px;
+        background: #fffdf7; color: #4b4238;
+      }
+      .url {
+        margin-top: 30px; font-size: 24px; color: #0f5132; direction: ltr; font-weight: 600;
+        letter-spacing: 0.4px;
+      }
+      .small { margin-top: 12px; font-size: 16px; color: #857766; }
+      .big { font-family: 'Noto Naskh Arabic', serif; font-size: 44px; line-height: 1.7; color: #171310; }
+      .accent { color: #b4451f; }
+    </style>
+  </head>
+  <body>
+    <div class="frame"></div>
+    <div class="inner" id="content"></div>
+    <script>
+      const card = new URLSearchParams(location.search).get('card') ?? 'title';
+      const content = document.getElementById('content');
+      if (card === 'title') {
+        content.innerHTML = `
+          <div class="mark">مقروء<span>.</span></div>
+          <div class="rule"></div>
+          <div class="tag">قارئ عربي بيقيس صعوبة أي نص، يبسّطه، ويقراه عليك بصوت.</div>
+          <div class="chips">
+            <span class="chip">درجة مقروءية عربية</span>
+            <span class="chip">خريطة حرارية للصعوبة</span>
+            <span class="chip">تبسيط بقواعد عربية</span>
+            <span class="chip">قراءة صوتية بتتابع الكلمة</span>
+          </div>
+          <div class="small">Syntax Hacks 2026</div>`;
+      } else {
+        content.innerHTML = `
+          <div class="big">أي نص عربي…<br /><span class="accent">يبقى مقروء.</span></div>
+          <div class="rule"></div>
+          <div class="url">moatazsmohamed.github.io/maqrou</div>
+          <div class="small">بدون تسجيل · كل الحساب جوه المتصفح · مفتوح المصدر</div>`;
+      }
+    </script>
+  </body>
+</html>

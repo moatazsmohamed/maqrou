@@ -266,3 +266,46 @@ export function diffWords(before: string, after: string): DiffToken[] {
 export const PHRASE_COUNT = PHRASES.length;
 export const WORD_RULE_COUNT = DICTIONARY.filter((entry) => entry.plain && entry.plain !== entry.term).length;
 export { normalizeForMatch };
+
+export type DiffGroup =
+  | { type: 'same'; text: string }
+  | { type: 'change'; removed: string; added: string };
+
+/** يجمع الفرق في مجموعات: نص ثابت، أو (اتشال ← اتضاف) — أوضح للعرض من كلمة بكلمة. */
+export function groupDiff(tokens: DiffToken[]): DiffGroup[] {
+  const groups: DiffGroup[] = [];
+  let same = '';
+  let removed = '';
+  let added = '';
+
+  const flushChange = () => {
+    if (!removed && !added) return;
+    groups.push({
+      type: 'change',
+      removed: removed.replace(/\s+/g, ' ').trim(),
+      added: added.replace(/\s+/g, ' ').trim(),
+    });
+    removed = '';
+    added = '';
+  };
+
+  const flushSame = () => {
+    if (!same) return;
+    groups.push({ type: 'same', text: same });
+    same = '';
+  };
+
+  for (const token of tokens) {
+    if (token.type === 'same') {
+      flushChange();
+      same += token.value;
+    } else {
+      flushSame();
+      if (token.type === 'removed') removed += token.value;
+      else added += token.value;
+    }
+  }
+  flushChange();
+  flushSame();
+  return groups;
+}

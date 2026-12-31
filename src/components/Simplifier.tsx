@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ar } from '../lib/arabic';
 import { analyze } from '../lib/readability';
-import { diffWords, simplify } from '../lib/simplify';
+import { diffWords, groupDiff, simplify } from '../lib/simplify';
 import { IconBook, IconCheck, IconCopy, IconDownload, IconWand } from './Icons';
 
 const KIND_LABEL: Record<string, string> = {
@@ -46,7 +46,7 @@ export function Simplifier({
     URL.revokeObjectURL(url);
   };
 
-  const diff = useMemo(() => (showDiff ? diffWords(text, result.text) : []), [showDiff, text, result.text]);
+  const diff = useMemo(() => (showDiff ? groupDiff(diffWords(text, result.text)) : []), [showDiff, text, result.text]);
 
   return (
     <div className="stack" style={{ gap: 16 }}>
@@ -118,17 +118,14 @@ export function Simplifier({
         <div className="pane">
           <div className="pane-head">الأخضر اتضاف · الأحمر اتشال</div>
           <div className="pane-body">
-            {diff.map((token, index) =>
-              token.type === 'same' ? (
-                <span key={index}>{token.value}</span>
-              ) : token.type === 'added' ? (
-                <ins className="d" key={index}>
-                  {token.value}
-                </ins>
+            {diff.map((group, index) =>
+              group.type === 'same' ? (
+                <span key={index}>{group.text}</span>
               ) : (
-                <del className="d" key={index}>
-                  {token.value}
-                </del>
+                <span className="diff-chip" key={index}>
+                  {group.removed && <s>{group.removed}</s>}
+                  {group.added && <b>{group.added}</b>}
+                </span>
               ),
             )}
           </div>

@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+const page = await ctx.newPage();
+await page.goto('https://moatazsmohamed.github.io/maqrou/', { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: 'نص رسمي / قانوني' }).click();
+await page.getByRole('button', { name: 'حلّل النص' }).click();
+await page.getByRole('tab', { name: 'تبسيط' }).click();
+await page.waitForTimeout(400);
+console.log('after:', (await page.locator('.card .row div').nth(1).innerText()).replace(/\n/g,' '));
+console.log('delta:', await page.locator('.delta').innerText());
+console.log('note:', await page.locator('.card.card-pad p.small').innerText());
+await browser.close();
