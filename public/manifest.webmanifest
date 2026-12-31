@@ -1,0 +1,20 @@
+{
+  "name": "مقروء — قارئ عربي يقيس ويبسّط",
+  "short_name": "مقروء",
+  "description": "قياس قابلية القراءة للنصوص العربية، تبسيطها، وقراءتها بصوت مع تتبّع الكلمة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e6",
+  "theme_color": "#f6f1e6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
