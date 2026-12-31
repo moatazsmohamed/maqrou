@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ar } from './lib/arabic';
-import { analyze } from './lib/readability';
+import { analyze, PENALTY_CAPS } from './lib/readability';
 import { simplify } from './lib/simplify';
 import { Analyzer } from './components/Analyzer';
 import { InputPanel } from './components/InputPanel';
@@ -219,6 +219,30 @@ export default function App() {
                     <IconDoc /> تقرير للطباعة
                   </button>
                 </div>
+              </div>
+
+              <div className="breakdown">
+                {[
+                  { key: 'sentenceLength', label: 'طول الجملة' },
+                  { key: 'hardWords', label: 'كلمات معقدة' },
+                  { key: 'formalStyle', label: 'أسلوب رسمي' },
+                  { key: 'longSentences', label: 'جمل طويلة' },
+                ].map((row) => {
+                  const value = analysis.penalties[row.key as keyof typeof analysis.penalties];
+                  const cap = PENALTY_CAPS[row.key as keyof typeof PENALTY_CAPS];
+                  return (
+                    <div key={row.key} className="bar-row">
+                      <span className="bar-label">{row.label}</span>
+                      <span className="bar">
+                        <i style={{ width: `${Math.min(100, (value / cap) * 100)}%` }} />
+                      </span>
+                      <span className="bar-value">−{ar(Math.round(value))}</span>
+                    </div>
+                  );
+                })}
+                <p className="tiny muted" style={{ marginBlockStart: 2 }}>
+                  الدرجة = ١٠٠ ناقص مجموع العقوبات الأربعة.
+                </p>
               </div>
             </section>
 

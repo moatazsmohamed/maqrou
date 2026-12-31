@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+const page = await ctx.newPage();
+page.on('pageerror', e => console.log('ERR', e.message));
+await page.goto('http://localhost:4174/', { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: 'نص رسمي / قانوني' }).click();
+await page.getByRole('button', { name: 'حلّل النص' }).click();
+await page.waitForTimeout(500);
+await page.locator('.score-card').screenshot({ path: '/workspace/shots/card.png' });
+await browser.close();

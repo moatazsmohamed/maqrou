@@ -51,6 +51,7 @@ export type Analysis = {
   formalMarkers: number;
   formalPer100: number;
   osman: number;
+  penalties: Penalties;
   score: number;
   band: Band;
   bandLabel: string;
@@ -129,6 +130,35 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
  * العقوبات مستمدة من عوامل معروفة في أدبيات قابلية القراءة العربية:
  * طول الجملة، الكلمات المعقدة (٤ مقاطع أو أكتر)، الأسلوب الرسمي، والجمل الطويلة.
  */
+export type Penalties = {
+  sentenceLength: number;
+  hardWords: number;
+  formalStyle: number;
+  longSentences: number;
+};
+
+export function penaltiesOf(m: {
+  avgSentenceWords: number;
+  complexRatio: number;
+  hardRatio: number;
+  formalPer100: number;
+  longSentenceRatio: number;
+}): Penalties {
+  return {
+    sentenceLength: clamp((m.avgSentenceWords - 12) * 1.6, 0, 34),
+    hardWords: clamp(Math.max(m.complexRatio, m.hardRatio) * 100 * 1.0, 0, 30),
+    formalStyle: clamp(m.formalPer100 * 1.3, 0, 14),
+    longSentences: clamp(m.longSentenceRatio * 100 * 0.12, 0, 5),
+  };
+}
+
+export const PENALTY_CAPS: Penalties = {
+  sentenceLength: 34,
+  hardWords: 30,
+  formalStyle: 14,
+  longSentences: 5,
+};
+
 export function scoreFromMetrics(m: {
   avgSentenceWords: number;
   complexRatio: number;
@@ -136,11 +166,8 @@ export function scoreFromMetrics(m: {
   formalPer100: number;
   longSentenceRatio: number;
 }): number {
-  const p1 = clamp((m.avgSentenceWords - 12) * 1.6, 0, 34);
-  const p2 = clamp(Math.max(m.complexRatio, m.hardRatio) * 100 * 1.0, 0, 30);
-  const p3 = clamp(m.formalPer100 * 1.3, 0, 14);
-  const p4 = clamp(m.longSentenceRatio * 100 * 0.12, 0, 5);
-  return Math.round(clamp(100 - (p1 + p2 + p3 + p4), 0, 100));
+  const p = penaltiesOf(m);
+  return Math.round(clamp(100 - (p.sentenceLength + p.hardWords + p.formalStyle + p.longSentences), 0, 100));
 }
 
 /** معادلة OSMAN المنشورة (Al-Tamimi et al.) — بنعرضها كرقم مرجعي خام. */
@@ -300,6 +327,13 @@ export function analyze(text: string): Analysis {
     formalMarkers,
     formalPer100,
     osman: osmanIndex(words, sentenceList.length, complexWords),
+    penalties: penaltiesOf({
+      avgSentenceWords,
+      complexRatio,
+      hardRatio,
+      formalPer100,
+      longSentenceRatio,
+    }),
     score,
     band,
     bandLabel: BANDS[band].label,
