@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ar } from './lib/arabic';
 import { analyze, PENALTY_CAPS } from './lib/readability';
 import { simplify } from './lib/simplify';
@@ -26,13 +26,6 @@ const TABS: { id: View; label: string; icon: typeof IconGauge }[] = [
   { id: 'report', label: 'تقرير', icon: IconDoc },
 ];
 
-function htmlToText(html: string): string {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  doc.querySelectorAll('script, style, nav, header, footer, aside, noscript').forEach((node) => node.remove());
-  const main = doc.querySelector('article, main') ?? doc.body;
-  return (main?.textContent ?? '').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ');
-}
-
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [draft, setDraft] = useState('');
@@ -40,8 +33,6 @@ export default function App() {
   const [sourceLabel, setSourceLabel] = useState('');
   const [view, setView] = useState<View>('analyze');
   const [readerText, setReaderText] = useState('');
-  const [loadingUrl, setLoadingUrl] = useState(false);
-  const [urlError, setUrlError] = useState('');
 
   useEffect(() => {
     const stored = window.localStorage.getItem('maqrou-theme');
@@ -67,45 +58,20 @@ export default function App() {
     setView('analyze');
   };
 
-  const handleFetchUrl = useCallback(async (raw: string) => {
-    setUrlError('');
-    const url = raw.trim();
-    if (!/^https?:\/\/\S+/i.test(url)) {
-      setUrlError('اكتب لينك كامل يبدأ بـ http أو https.');
-      return;
-    }
-    setLoadingUrl(true);
-    try {
-      let content = '';
-      try {
-        const response = await fetch(`https://r.jina.ai/${url}`, { headers: { Accept: 'text/plain' } });
-        if (!response.ok) throw new Error('jina');
-        content = await response.text();
-      } catch {
-        const response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`);
-        if (!response.ok) throw new Error('proxy');
-        content = htmlToText(await response.text());
+  const handleFile = (file: File) => {
+    if (file.size > 400_000) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = String(reader.result ?? '').trim();
+      if (content) {
+        setDraft(content);
+        setText(content);
+        setSourceLabel(file.name);
+        setView('analyze');
       }
-      const cleaned = content
-        .replace(/^Title:.*$/gim, '')
-        .replace(/^URL Source:.*$/gim, '')
-        .replace(/^Markdown Content:/gim, '')
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-        .replace(/\n{3,}/g, '\n\n')
-        .slice(0, 24000)
-        .trim();
-      if (cleaned.length < 80) throw new Error('short');
-      setDraft(cleaned);
-      setText(cleaned);
-      setSourceLabel(url);
-      setView('analyze');
-    } catch {
-      setUrlError('مقدرتش أجيب النص من اللينك ده (الصفحة ممكن تمنع القراءة الآلية). جرّب تلصق النص نفسه.');
-    } finally {
-      setLoadingUrl(false);
-    }
-  }, []);
+    };
+    reader.readAsText(file, 'utf-8');
+  };
 
   const reset = () => {
     setText('');
@@ -176,9 +142,7 @@ export default function App() {
               draft={draft}
               setDraft={setDraft}
               onAnalyze={handleAnalyze}
-              onFetchUrl={handleFetchUrl}
-              loadingUrl={loadingUrl}
-              urlError={urlError}
+              onFile={handleFile}
             />
           </>
         )}
@@ -199,8 +163,8 @@ export default function App() {
                   </span>
                   <span className="badge">قراءة ~{ar(analysis.readingMinutes)} دقيقة</span>
                   {sourceLabel && (
-                    <span className="badge" dir="ltr" style={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {sourceLabel.replace(/^https?:\/\//, '').slice(0, 34)}
+                    <span className="badge" style={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {sourceLabel.slice(0, 30)}
                     </span>
                   )}
                 </div>

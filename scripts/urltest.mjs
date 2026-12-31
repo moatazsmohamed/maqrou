@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 420, height: 900 } });
+const page = await ctx.newPage();
+page.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text().slice(0, 200)); });
+page.on('pageerror', e => console.log('PAGEERR', e.message));
+await page.goto('https://moatazsmohamed.github.io/maqrou/', { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: 'من لينك' }).click();
+await page.waitForTimeout(400);
+await page.locator('input[aria-label="لينك المقال"]').fill('https://ar.wikipedia.org/wiki/اللغة_العربية');
+await page.getByRole('button', { name: 'هات النص' }).click();
+await page.waitForTimeout(12000);
+const body = await page.locator('body').innerText();
+console.log('has-error:', body.includes('مقدرتش'));
+console.log('has-score:', body.includes('من ١٠٠'));
+console.log('snippet:', body.slice(0, 300).replace(/\n/g, ' | '));
+await browser.close();

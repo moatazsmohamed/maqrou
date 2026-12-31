@@ -1,28 +1,22 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { ar } from '../lib/arabic';
 import { SAMPLES } from '../lib/samples';
-import { IconLink, IconWand } from './Icons';
+import { IconDoc, IconWand } from './Icons';
 
 export function InputPanel({
   draft,
   setDraft,
   onAnalyze,
-  onFetchUrl,
-  loadingUrl,
-  urlError,
+  onFile,
   compact = false,
 }: {
   draft: string;
   setDraft: (value: string) => void;
   onAnalyze: () => void;
-  onFetchUrl: (url: string) => void;
-  loadingUrl: boolean;
-  urlError: string;
+  onFile: (file: File) => void;
   compact?: boolean;
 }) {
-  const [url, setUrl] = useState('');
-  const [showUrl, setShowUrl] = useState(false);
-
+  const fileRef = useRef<HTMLInputElement>(null);
   const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
 
   return (
@@ -44,49 +38,26 @@ export function InputPanel({
           aria-label="النص العربي"
         />
 
-        {showUrl && (
-          <form
-            className="link-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              onFetchUrl(url);
-            }}
-          >
-            <input
-              className="field"
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-              placeholder="https://example.com/article"
-              inputMode="url"
-              dir="ltr"
-              aria-label="لينك المقال"
-            />
-            <button className="btn btn-sm" type="submit" disabled={loadingUrl || !url.trim()}>
-              {loadingUrl ? <span className="sr-loading" /> : <IconLink />}
-              هات النص
-            </button>
-          </form>
-        )}
-
-        {urlError && (
-          <p className="tiny" style={{ color: 'var(--bad)', marginBlockStart: 8 }}>
-            {urlError}
-          </p>
-        )}
       </div>
 
       <div className="input-foot">
         <button className="btn btn-primary" type="button" onClick={onAnalyze} disabled={!draft.trim()}>
           <IconWand /> حلّل النص
         </button>
-        <button
-          className="btn btn-sm"
-          type="button"
-          onClick={() => setShowUrl((value) => !value)}
-          aria-pressed={showUrl}
-        >
-          <IconLink /> من لينك
+        <button className="btn btn-sm" type="button" onClick={() => fileRef.current?.click()}>
+          <IconDoc /> من ملف
         </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".txt,.md,.markdown,text/plain"
+          className="visually-hidden"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) onFile(file);
+            event.target.value = '';
+          }}
+        />
         <div className="spacer" />
         <div className="chips">
           {SAMPLES.map((sample) => (

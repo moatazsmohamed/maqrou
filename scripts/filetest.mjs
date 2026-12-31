@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 420, height: 900 } });
+const page = await ctx.newPage();
+page.on('pageerror', e => console.log('PAGEERR', e.message));
+await page.goto('http://localhost:4175/', { waitUntil: 'networkidle' });
+await page.locator('input[type=file]').setInputFiles('/tmp/sample.txt');
+await page.waitForTimeout(1200);
+const body = await page.locator('body').innerText();
+console.log('analyzed:', body.includes('من ١٠٠'));
+console.log('file-badge:', body.includes('sample.txt'));
+await page.screenshot({ path: '/workspace/shots/file-upload.png', fullPage: false });
+await browser.close();
