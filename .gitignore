@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# video/дeck intermediates
+media/clips/
+media/parts/
+media/frames/
+media/narration/
+media/durations.json

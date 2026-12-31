@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page { size: 1280px 720px; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'IBM Plex Sans Arabic', sans-serif; color: #171310; }
+      .slide {
+        width: 1280px; height: 720px; padding: 58px 68px;
+        background: #f6f1e6;
+        background-image: radial-gradient(circle at 1px 1px, rgba(23,19,16,0.05) 1px, transparent 0);
+        background-size: 22px 22px;
+        position: relative; overflow: hidden;
+        page-break-after: always; display: flex; flex-direction: column;
+      }
+      .slide:last-child { page-break-after: auto; }
+      .kicker { font-size: 15px; letter-spacing: 0.14em; color: #b4451f; font-weight: 600; margin-bottom: 14px; }
+      h1 { font-family: 'Aref Ruqaa', serif; font-size: 74px; line-height: 1.25; font-weight: 700; }
+      h2 { font-size: 40px; line-height: 1.4; font-weight: 600; margin-bottom: 22px; }
+      h2 span { color: #b4451f; }
+      p { font-size: 20px; line-height: 1.85; color: #4b4238; }
+      .lead { font-size: 23px; line-height: 1.8; color: #4b4238; max-width: 900px; }
+      .accent { color: #b4451f; }
+      .green { color: #0f5132; }
+      .rule { width: 92px; height: 3px; background: #b4451f; border-radius: 3px; margin: 20px 0; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+      .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .card {
+        background: #fffdf7; border: 1px solid #e2d7c1; border-radius: 16px; padding: 20px 22px;
+      }
+      .card h3 { font-size: 21px; margin-bottom: 8px; font-weight: 600; }
+      .card p { font-size: 16px; line-height: 1.7; }
+      .num { font-family: 'Aref Ruqaa', serif; font-size: 34px; color: #b4451f; }
+      .big-stat { font-size: 46px; font-weight: 700; line-height: 1.1; }
+      .muted { color: #857766; font-size: 15px; }
+      .footer { position: absolute; inset-inline: 68px; bottom: 26px; display: flex; justify-content: space-between; font-size: 13px; color: #857766; }
+      .shot { border-radius: 14px; border: 1px solid #d9cbb0; box-shadow: 0 24px 50px -30px rgba(23,19,16,0.5); }
+      ul { padding-inline-start: 22px; }
+      li { font-size: 19px; line-height: 1.9; color: #4b4238; }
+      code { font-family: ui-monospace, monospace; font-size: 16px; background: #efe6d3; padding: 2px 7px; border-radius: 6px; direction: ltr; display: inline-block; }
+      .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid #cdbc9d; background: #fffdf7; font-size: 15px; margin: 0 6px 8px 0; }
+      .mark { font-family: 'Aref Ruqaa', serif; font-size: 26px; }
+      .mark span { color: #b4451f; }
+      .factor {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        border-bottom: 1px dashed #e2d7c1; padding-bottom: 8px;
+      }
+      .factor span { font-size: 17px; color: #4b4238; }
+      .factor code { font-size: 14px; background: #efe6d3; color: #171310; }
+    </style>
+  </head>
+  <body>
+    <!-- 1 -->
+    <section class="slide" style="justify-content: center; align-items: center; text-align: center">
+      <div style="font-size: 168px; font-family: 'Aref Ruqaa', serif; line-height: 1.05">مقروء<span class="accent">.</span></div>
+      <div class="rule" style="margin: 26px auto"></div>
+      <p class="lead" style="text-align: center">
+        قارئ ومُحلّل قابلية قراءة للنصوص العربية: يقيس الصعوبة، يوريك سببها، يبسّط النص بقواعد عربية، ويقراه عليك بصوت.
+      </p>
+      <p class="muted" style="margin-top: 30px">Syntax Hacks 2026 · Moataz Mohamed</p>
+      <div class="footer"><span>moatazsmohamed.github.io/maqrou</span><span>1 / 8</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="kicker">المشكلة</div>
+      <h2>كل أدوات قياس القراءة <span>إنجليزية</span>. والعربية مش إنجليزي بحروف عربية.</h2>
+      <div class="cols">
+        <div>
+          <ul>
+            <li>Flesch-Kincaid وGunning Fog وSMOG مبنية على مقاطع وحروف إنجليزية.</li>
+            <li>العربية بتتكتب متصلة، والحركات القصيرة غالبًا مش مكتوبة.</li>
+            <li>الجمل الرسمية بتتوصل بـ«حيث، بيد أن، في إطار» بدل النقطة.</li>
+            <li>النتيجة: نص قانوني صعب جدًا بيعدّي «سهل» في أداة إنجليزية.</li>
+          </ul>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; justify-content:center">
+          <p style="font-family:'Noto Naskh Arabic',serif; font-size:20px; line-height:2.1; color:#171310">
+            «تنفيذاً لأحكام اللائحة التنظيمية الصادرة بموجب القرار الوزاري… واستناداً إلى ما ورد… تجدر الإشارة إلى أن الجهات
+            المعنية يتعين عليها استكمال الإجراءات…»
+          </p>
+          <div class="rule"></div>
+          <p class="muted">جملة واحدة. ١٠٧ كلمات. مفيش أداة عربية بتقول لك إن دي المشكلة.</p>
+        </div>
+      </div>
+      <div class="footer"><span>مقروء</span><span>2 / 8</span></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div class="kicker">الحل</div>
+      <h2>أربع خطوات: <span>يقيس · يوضّح · يبسّط · يقرأ</span></h2>
+      <div class="cols" style="grid-template-columns: repeat(4, 1fr)">
+        <div class="card"><div class="num">١</div><h3>يقيس</h3><p>درجة من ١٠٠ ومستوى ومرحلة دراسية من عوامل عربية.</p></div>
+        <div class="card"><div class="num">٢</div><h3>يوضّح</h3><p>خريطة حرارية: الكلمة الثقيلة والجملة الطويلة باينة في النص.</p></div>
+        <div class="card"><div class="num">٣</div><h3>يبسّط</h3><p>محرك قواعد عربي بيستبدل ويقسّم، وبيوريك الفرق والدرجة.</p></div>
+        <div class="card"><div class="num">٤</div><h3>يقرأ</h3><p>قارئ عربي بخطوط وتباعد وتركيز، وصوت بيتابع الكلمة.</p></div>
+      </div>
+      <p class="muted" style="margin-top: 26px">كله في المتصفح: مفيش تسجيل، مفيش حساب، مفيش نص بيتبعت لأي سيرفر.</p>
+      <div class="footer"><span>مقروء</span><span>3 / 8</span></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="kicker">لقطة من التطبيق</div>
+      <h2>الصعوبة <span>مش رقم</span> — دي مكان محدد في النص</h2>
+      <img class="shot" src="file:///workspace/shots-live/desktop-analyze.png" style="width: 100%; max-height: 420px; object-fit: cover; object-position: top" />
+      <div class="footer"><span>moatazsmohamed.github.io/maqrou</span><span>4 / 8</span></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="kicker">كيف بيحسب؟</div>
+      <h2>مؤشر مبني على عوامل <span>عربية</span>، مش منقول</h2>
+      <div class="cols">
+        <div>
+          <p style="margin-bottom:16px; font-size:19px">الدرجة = ١٠٠ ناقص مجموع أربع عقوبات:</p>
+          <div style="display:grid; gap:10px">
+            <div class="factor"><span>طول الجملة</span><code>(avg words − 12) × 1.6</code></div>
+            <div class="factor"><span>الكلمات المعقدة</span><code>complex ratio × 100</code></div>
+            <div class="factor"><span>الأسلوب الرسمي</span><code>markers per 100 words × 1.3</code></div>
+            <div class="factor"><span>الجمل الطويلة</span><code>long sentence ratio × 12</code></div>
+          </div>
+          <p class="muted" style="margin-top:14px">كل عقوبة محدودة بسقف، والدرجة النهائية بين ٠ و١٠٠.</p>
+        </div>
+        <div class="card">
+          <h3>معايرة على نصوص مختلفة</h3>
+          <p style="line-height:2.3; font-size:17px">
+            نص قانوني: <b class="accent">٢٥</b> صعب جدًا<br />
+            خبر صحفي: <b>٥٦</b> متوسط<br />
+            درس علوم: <b>٦٥</b> سهل<br />
+            منشور سوشيال: <b class="green">٨٢</b> سهل جدًا
+          </p>
+          <div class="rule"></div>
+          <p class="muted">١٣ اختبار وحدة بيتحققوا من الترتيب ده ومن قواعد التبسيط، وبيتشغلوا في CI قبل كل نشر.</p>
+        </div>
+      </div>
+      <div class="footer"><span>مقروء</span><span>5 / 8</span></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="kicker">محرك التبسيط</div>
+      <h2>قواعد عربية ثابتة — <span>بدون أي خدمة خارجية</span></h2>
+      <div class="cols-3">
+        <div class="card"><h3>٩٠+ عبارة رسمية</h3><p>«تجدر الإشارة إلى أن» ← «لازم نعرف إن» · «بيد أن» ← «لكن» · «في إطار» ← «ضمن»</p></div>
+        <div class="card"><h3>١٦٠+ مصطلح</h3><p>«حوكمة» ← «إدارة» · «استدامة» ← «استمرار» · «يتعين» ← «لازم»</p></div>
+        <div class="card"><h3>تقسيم الجمل</h3><p>الجملة فوق ٢٢ كلمة بتتقسم عند وصلات آمنة، مش قطع عشوائي.</p></div>
+      </div>
+      <div class="card" style="margin-top: 22px">
+        <p style="font-size: 19px">
+          نفس النص القانوني بعد التبسيط: <b class="green">من ٢٥ لواحد وستين</b> (+٣٦ نقطة) في ١٨ تعديل، والمعنى والكلمات
+          المحتوى زي ما هما.
+        </p>
+      </div>
+      <div class="footer"><span>مقروء</span><span>6 / 8</span></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div class="kicker">لمين؟</div>
+      <h2>معلّم بيختار نص · طالب بيدرس · موظف بيقرا ورقة رسمية</h2>
+      <div class="cols">
+        <div class="card"><h3>معلّم</h3><p>يلصق نص الامتحان أو الدرس، يشوف الدرجة والمرحلة، ويطبع تقرير A4 بأهم الملاحظات.</p></div>
+        <div class="card"><h3>طالب</h3><p>يبسّط الملزمة، ويسمعها بصوت وهو بيتابع الكلمة، ويظبط الخط والتباعد اللي مريحه.</p></div>
+      </div>
+      <div class="cols" style="margin-top: 18px">
+        <div class="card"><h3>موظف / ولي أمر</h3><p>عقد أو قرار رسمي: نسخة عربي بسيط في ضغطة، مع الفرق ظاهر.</p></div>
+        <div class="card"><h3>باحث في المحتوى</h3><p>يقارن نسختين من نفس النص قبل النشر، ويشوف أي نسخة أسهل على القارئ.</p></div>
+      </div>
+      <div class="footer"><span>مقروء</span><span>7 / 8</span></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide" style="justify-content: center">
+      <div class="kicker">الخطوة الجاية</div>
+      <h2>من أداة لتطبيق <span>بيشتغل على أي نص عربي</span></h2>
+      <ul>
+        <li>إضافة عربية: صورة ورقة → نص (OCR عربي) → تحليل وتبسيط.</li>
+        <li>قاموس أوسع بمرادفات حسب المجال (قانوني، طبي، تعليمي).</li>
+        <li>مقارنة نسختين من نفس النص + متابعة تطور الوضوح.</li>
+        <li>إضافة للمتصفح: زرار «بسّط الصفحة دي» على أي مقال عربي.</li>
+      </ul>
+      <div class="rule"></div>
+      <p class="lead">مقروء — عربي أولًا، بدون تسجيل، وكل الحساب جوه متصفحك.</p>
+      <p class="muted" style="margin-top: 10px">moatazsmohamed.github.io/maqrou · github.com/moatazsmohamed/maqrou</p>
+      <div class="footer"><span>مقروء · Syntax Hacks 2026</span><span>8 / 8</span></div>
+    </section>
+  </body>
+</html>
