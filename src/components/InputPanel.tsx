@@ -77,7 +77,7 @@ export function InputPanel({
       {!compact && (
         <div className="input-foot" style={{ borderTop: 'none', justifyContent: 'flex-start' }}>
           <p className="tiny muted">
-            كل الحساب بيحصل في متصفحك — مفيش نص بيتبعت لأي سيرفر، ومفيش تسجيل ولا حساب.
+            التحليل والتبسيط في متصفحك، من غير حساب. القراءة الصوتية اختيارية، والصوت ممكن يستخدم خدمة خارجية.
           </p>
         </div>
       )}
